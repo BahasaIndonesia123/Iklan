@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran: Teks Iklan, Slogan, & Poster (SMP)</title>
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --primary-dark: #0f172a;
+      --primary-navy: #1e3a8a;
+      --primary-blue: #2563eb;
+      --accent-blue: #3b82f6;
+      --light-blue: #eff6ff;
+      --text-dark: #1e293b;
+      --text-light: #f8fafc;
+      --success: #10b981;
+      --error: #ef4444;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR TOP */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-navy));
+      color: var(--text-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span {
+      color: #60a5fa;
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: var(--text-light);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .nav-menu {
+      display: flex;
+      background: var(--primary-navy);
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 0.8rem 1.2rem;
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #ffffff;
+      border-bottom-color: #60a5fa;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* MAIN CONTENT & PAGES */
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & CONTAINERS */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    h1, h2, h3 {
+      color: var(--primary-navy);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; border-bottom: 2px solid var(--light-blue); padding-bottom: 0.5rem; }
+    p { line-height: 1.6; margin-bottom: 1rem; color: #334155; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      background: var(--primary-blue);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--primary-navy);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    /* MODAL PROFIL */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--primary-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus {
+      outline: 2px solid var(--accent-blue);
+      border-color: transparent;
+    }
+
+    /* USER BAR (Home) */
+    .user-profile-badge {
+      background: var(--light-blue);
+      border-left: 4px solid var(--primary-blue);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* PAGE 1: BERANDA */
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-banner {
+        grid-template-columns: 1.2fr 0.8fr;
+        text-align: left;
+      }
+    }
+
+    .hero-img-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .svg-hero {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .objective-box {
+      background: #f8fafc;
+      border: 1px dashed var(--accent-blue);
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    /* PAGE 2: MATERI */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .materi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .materi-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+      transition: transform 0.2s;
+    }
+
+    .materi-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .materi-header {
+      background: var(--primary-navy);
+      color: white;
+      padding: 0.8rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .materi-body {
+      padding: 1rem;
+    }
+
+    .highlight-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 0.6rem;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+
+    .interactive-term {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-navy);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px dashed var(--primary-blue);
+      margin: 2px;
+    }
+
+    .interactive-term:hover {
+      background: #bfdbfe;
+    }
+
+    .popover-info {
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .popover-info.active {
+      display: block;
+      animation: fadeIn 0.2s;
+    }
+
+    .example-img-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* PAGE 3: LATIHAN */
+    .tab-nav {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-blue);
+      border-bottom-color: var(--primary-blue);
+    }
+
+    /* Sub Latihan A: Benar/Salah */
+    .quiz-card {
+      background: #f8fafc;
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .quiz-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 0.8rem;
+    }
+
+    .btn-quiz {
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-quiz.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .btn-quiz.wrong {
+      background: #fee2e2;
+      border-color: var(--error);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    /* Sub Latihan B: Mencocokkan */
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .match-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .match-column h4 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--primary-navy);
+    }
+
+    .match-item {
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .match-item.selected {
+      border-color: var(--accent-blue);
+      background: #dbeafe;
+    }
+
+    .match-item.matched {
+      border-color: var(--success);
+      background: #dcfce7;
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    /* Sub Latihan C: Drag & Drop */
+    .drag-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      min-height: 80px;
+    }
+
+    .draggable {
+      background: var(--primary-navy);
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: grab;
+      font-size: 0.9rem;
+      font-weight: 500;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .draggable:active {
+      cursor: grabbing;
+    }
+
+    .drop-zones {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .drop-zones {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .drop-zone {
+      border: 2px dashed #94a3b8;
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .drop-zone h4 {
+      margin-bottom: 0.8rem;
+      color: var(--primary-navy);
+    }
+
+    .drop-zone.hover {
+      background: #eff6ff;
+      border-color: var(--accent-blue);
+    }
+
+    /* PAGE 4: REFLEKSI */
+    .reflection-form textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .saved-reflection {
+      background: #f8fafc;
+      border-left: 4px solid var(--success);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+
+    /* PAGE 5: PENGEMBANG */
+    .developer-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .developer-card {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .dev-avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--primary-navy), var(--accent-blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+      font-size: 0.85rem;
+    }
+
+    /* UTILITY & ANIMATIONS */
+    .score-badge {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL INPUT PROFIL SISWA -->
+  <div id="userModal" class="modal-overlay">
+    <div class="modal-content">
+      <h2>Selamat Datang!</h2>
+      <p>Silakan isi data diri Anda terlebih dahulu untuk memulai pembelajaran.</p>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap Siswa</label>
+          <input type="text" id="studentName" placeholder="Contoh: Budi Santoso" required>
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Kelas</label>
+          <input type="text" id="studentClass" placeholder="Contoh: VIII A" required>
+        </div>
+        <div class="form-group">
+          <label for="studentSchool">Asal Sekolah</label>
+          <input type="text" id="studentSchool" placeholder="Contoh: SMP Negeri 1" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Mulai Belajar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NAVBAR ATAS -->
+  <header>
+    <div class="nav-container">
+      <div class="brand-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        Media <span>Bahasa SMP</span>
+      </div>
+      <div class="nav-tools">
+        <!-- Audio BGM Button -->
+        <button id="btnAudioToggle" class="icon-btn" title="Toggle Musik Latar">
+          <svg id="iconMusicOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        </button>
+        <!-- Fullscreen Button -->
+        <button id="btnFullscreen" class="icon-btn" title="Layar Penuh">
+          <svg id="iconFS" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Navigasi Menu Horizontal -->
+    <nav class="nav-menu">
+      <a class="nav-item active" onclick="switchPage('beranda')">Beranda</a>
+      <a class="nav-item" onclick="switchPage('materi')">Materi</a>
+      <a class="nav-item" onclick="switchPage('latihan')">Latihan</a>
+      <a class="nav-item" onclick="switchPage('refleksi')">Refleksi</a>
+      <a class="nav-item" onclick="switchPage('pengembang')">Pengembang</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- 1. BERANDA -->
+    <section id="page-beranda" class="page active">
+      <div id="userBadge" class="user-profile-badge" style="display:none;">
+        <div>
+          <strong id="displayName">Nama Siswa</strong> | <span id="displayClass">Kelas</span> - <span id="displaySchool">Sekolah</span>
+        </div>
+        <button class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size:0.8rem;" onclick="resetProfile()">Ubah Data</button>
+      </div>
+
+      <div class="card hero-banner">
+        <div>
+          <h1>Mengidentifikasi Teks Iklan, Slogan, dan Poster</h1>
+          <p>Aplikasi Pembelajaran Bahasa Indonesia Interaktif untuk Siswa SMP.</p>
+          
+          <div class="objective-box">
+            <h3>Tujuan Pembelajaran</h3>
+            <p style="margin-bottom:0;">Peserta didik mampu <strong>mengidentifikasi informasi</strong>, ciri-ciri, serta perbedaan unsur-unsur utama dalam <strong>teks iklan, slogan, dan poster</strong> dengan tepat.</p>
+          </div>
+
+          <button class="btn" onclick="switchPage('materi')">Mulai Belajar &rarr;</button>
+        </div>
+
+        <div class="hero-img-container">
+          <!-- Ilustrasi Vektor Edukasi Sederhana -->
+          <svg class="svg-hero" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="#DBEAFE"/>
+            <rect x="50" y="50" width="100" height="80" rx="8" fill="#1E3A8A"/>
+            <rect x="60" y="60" width="80" height="40" rx="4" fill="#60A5FA"/>
+            <path d="M70 110H130" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M80 120H120" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="100" cy="80" r="12" fill="#FEF3C7"/>
+            <path d="M100 140L80 170H120L100 140Z" fill="#2563EB"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MATERI -->
+    <section id="page-materi" class="page">
+      <div class="card">
+        <h2>Materi Pembelajaran: Iklan, Slogan, dan Poster</h2>
+        <p>Klik pada kata/istilah yang bergaris bawah untuk menampilkan informasi atau arti interaktif!</p>
+      </div>
+
+      <div class="materi-grid">
+        <!-- Kartu 1: Iklan -->
+        <div class="materi-card">
+          <div class="materi-header">IKLAN</div>
+          <div class="materi-body">
+            <p><strong>Pengertian:</strong> Teks media yang membujuk khalayak agar tertarik pada barang/jasa yang ditawarkan.</p>
+            
+            <div class="highlight-box">
+              <strong>Ciri Utama:</strong> Menggabungkan unsur <span class="interactive-term" onclick="togglePopover('p1')">Gambar</span>, <span class="interactive-term" onclick="togglePopover('p2')">Kata-kata</span>, <span class="interactive-term" onclick="togglePopover('p3')">Gerak</span>, dan <span class="interactive-term" onclick="togglePopover('p4')">Suara</span>.
+            </div>
+
+            <div id="popover-box" class="popover-info">Klik istilah bergaris bawah di atas untuk melihat detail.</div>
+
+            <p style="font-size:0.9rem; margin-top:0.5rem;"><strong>Jenis:</strong> Iklan Komersial (mencari keuntungan) & Iklan Layanan Masyarakat (penerangan umum).</p>
+
+            <div class="example-img-box">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <p style="font-size:0.85rem; margin-top:5px; font-weight:600;">[Contoh Iklan]</p>
+              <p style="font-size:0.8rem; color:#64748b;">"Minum Sehat Segar, Tubuh Kuat Bebas Dahaga! Dapatkan di toko terdekat!"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Slogan -->
+        <div class="materi-card">
+          <div class="materi-header">SLOGAN</div>
+          <div class="materi-body">
+            <p><strong>Pengertian:</strong> Perkataan atau kalimat pendek yang menarik, mencolok, dan mudah diingat untuk memberitahukan tujuan/prinsip.</p>
+            
+            <div class="highlight-box">
+              <strong>Ciri Utama:</strong> Mengutamakan unsur <span class="interactive-term" onclick="togglePopover('p5')">Kata-kata & Kalimat</span> pendek yang bermakna padat.
+            </div>
+
+            <p style="font-size:0.9rem;">Slogan sering disebut juga sebagai moto atau semboyan hidup.</p>
+
+            <div class="example-img-box">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <p style="font-size:0.85rem; margin-top:5px; font-weight:600;">[Contoh Slogan]</p>
+              <p style="font-size:0.8rem; color:#64748b; font-style:italic;">"Buku adalah Jendela Dunia, Membaca Kunci Pengetahuan."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Poster -->
+        <div class="materi-card">
+          <div class="materi-header">POSTER</div>
+          <div class="materi-body">
+            <p><strong>Pengertian:</strong> Plakat (kata-kata dan gambar) yang dipajang di tempat-tempat umum.</p>
+            
+            <div class="highlight-box">
+              <strong>Ciri Utama:</strong> Mengutamakan kekuatan <span class="interactive-term" onclick="togglePopover('p1')">Gambar</span> dan <span class="interactive-term" onclick="togglePopover('p2')">Kata-kata</span> yang dipajang di dinding/tempat umum.
+            </div>
+
+            <p style="font-size:0.9rem;">Sifatnya menarik perhatian mata (visual) dengan warna mencolok.</p>
+
+            <div class="example-img-box">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p style="font-size:0.85rem; margin-top:5px; font-weight:600;">[Contoh Poster]</p>
+              <p style="font-size:0.8rem; color:#64748b;">Gambar Pohon Rindang + Teks Singkat: "Lestarikan Hutan Demi Masa Depan Kita!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LATIHAN INTERAKTIF -->
+    <section id="page-latihan" class="page">
+      <div class="card">
+        <h2>Latihan Interaktif</h2>
+        <p>Uji pemahamanmu tentang Teks Iklan, Slogan, dan Poster dengan menyelesaikan 3 mode latihan berikut.</p>
+        
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchQuizTab('truefalse')">a. Benar - Salah</button>
+          <button class="tab-btn" onclick="switchQuizTab('matching')">b. Mencocokkan</button>
+          <button class="tab-btn" onclick="switchQuizTab('dragdrop')">c. Drag & Drop</button>
+        </div>
+
+        <!-- SUB TAB A: BENAR - SALAH -->
+        <div id="quiz-truefalse" class="quiz-section">
+          <h3>Latihan A: Benar atau Salah</h3>
+          <p>Tentukan apakah pernyataan berikut Benar atau Salah!</p>
+
+          <div class="quiz-card" id="tf1">
+            <p><strong>1.</strong> Slogan adalah media yang mengandalkan gambar, kata-kata, gerak, dan suara yang dipasang di TV.</p>
+            <div class="quiz-options">
+              <button class="btn-quiz" onclick="checkTrueFalse('tf1', false, 'Salah. Media yang mengandalkan gambar, kata-kata, gerak, dan suara adalah Iklan media elektronik.')">Benar</button>
+              <button class="btn-quiz" onclick="checkTrueFalse('tf1', false, 'Salah. Media yang mengandalkan gambar, kata-kata, gerak, dan suara adalah Iklan media elektronik.')">Salah</button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="quiz-card" id="tf2">
+            <p><strong>2.</strong> Poster selalu dipajang di tempat-tempat umum untuk menarik perhatian khalayak.</p>
+            <div class="quiz-options">
+              <button class="btn-quiz" onclick="checkTrueFalse('tf2', true, 'Benar! Poster ditempel/dipajang di tempat umum agar mudah dilihat orang banyak.')">Benar</button>
+              <button class="btn-quiz" onclick="checkTrueFalse('tf2', true, 'Benar! Poster ditempel/dipajang di tempat umum agar mudah dilihat orang banyak.')">Salah</button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+
+          <div class="quiz-card" id="tf3">
+            <p><strong>3.</strong> "Tiada Hari Tanpa Prestasi" merupakan salah satu contoh teks Slogan.</p>
+            <div class="quiz-options">
+              <button class="btn-quiz" onclick="checkTrueFalse('tf3', true, 'Benar! Kalimat tersebut merupakan kalimat pendek berisi prinsip/moto (Slogan).')">Benar</button>
+              <button class="btn-quiz" onclick="checkTrueFalse('tf3', true, 'Benar! Kalimat tersebut merupakan kalimat pendek berisi prinsip/moto (Slogan).')">Salah</button>
+            </div>
+            <div class="feedback-box"></div>
+          </div>
+        </div>
+
+        <!-- SUB TAB B: MENCOCOKKAN -->
+        <div id="quiz-matching" class="quiz-section" style="display:none;">
+          <h3>Latihan B: Mencocokkan Kutipan Teks & Makna</h3>
+          <p>Klik satu item di sebelah kiri, lalu klik pasangan maknanya di sebelah kanan!</p>
+          
+          <div class="match-container" style="margin-top:1rem;">
+            <div class="match-column" id="colLeft">
+              <h4>Kutipan Teks</h4>
+              <div class="match-item" data-id="1" onclick="selectMatch('left', 1, this)">"Kebersihan adalah Sebagian dari Iman"</div>
+              <div class="match-item" data-id="2" onclick="selectMatch('left', 2, this)">"Diskon 50% Semua Produk Baju Anak Hanya Hari Ini!"</div>
+              <div class="match-item" data-id="3" onclick="selectMatch('left', 3, this)">"Satu Pohon Menyelamatkan Ribuan Nyawa"</div>
+            </div>
+            <div class="match-column" id="colRight">
+              <h4>Makna / Tujuan Teks</h4>
+              <div class="match-item" data-id="2" onclick="selectMatch('right', 2, this)">Bujukan komersial untuk membeli pakaian secara cepat.</div>
+              <div class="match-item" data-id="3" onclick="selectMatch('right', 3, this)">Imbauan visual/poster menjaga lingkungan hidup.</div>
+              <div class="match-item" data-id="1" onclick="selectMatch('right', 1, this)">Prinsip atau slogan ajakan menjaga kebersihan.</div>
+            </div>
+          </div>
+          <div id="matchFeedback" class="feedback-box" style="margin-top:1rem;"></div>
+        </div>
+
+        <!-- SUB TAB C: DRAG AND DROP -->
+        <div id="quiz-dragdrop" class="quiz-section" style="display:none;">
+          <h3>Latihan C: Drag & Drop (Pengelompokan)</h3>
+          <p>Seret (drag) teks di bawah ini lalu letakkan (drop) pada kategori yang tepat!</p>
+
+          <div class="drag-items" id="dragContainer">
+            <div class="draggable" draggable="true" id="drag1" data-cat="iklan">Beli 1 Gratis 1 Sabun Wangi</div>
+            <div class="draggable" draggable="true" id="drag2" data-cat="slogan">Membaca adalah Jendela Dunia</div>
+            <div class="draggable" draggable="true" id="drag3" data-cat="poster">Gambar Paru-paru: Stop Merokok!</div>
+            <div class="draggable" draggable="true" id="drag4" data-cat="slogan">Pemuda Harapan Bangsa</div>
+          </div>
+
+          <div class="drop-zones">
+            <div class="drop-zone" data-category="iklan">
+              <h4>IKLAN</h4>
+            </div>
+            <div class="drop-zone" data-category="slogan">
+              <h4>SLOGAN</h4>
+            </div>
+            <div class="drop-zone" data-category="poster">
+              <h4>POSTER</h4>
+            </div>
+          </div>
+          <div id="dragFeedback" class="feedback-box" style="margin-top:1rem;"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. REFLEKSI -->
+    <section id="page-refleksi" class="page">
+      <div class="card">
+        <h2>Refleksi Pembelajaran</h2>
+        <p>Tuliskan pemahaman yang telah kamu peroleh setelah mempelajari materi ini.</p>
+
+        <form id="reflectionForm" class="reflection-form">
+          <div class="form-group">
+            <label for="ref1">1. Apa yang sudah kamu pelajari dalam modul ini?</label>
+            <textarea id="ref1" placeholder="Tulis jawabanmu di sini..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="ref2">2. Jelaskan perbedaan utama antara Iklan, Slogan, dan Poster menurut pendapatmu!</label>
+            <textarea id="ref2" placeholder="Tulis jawabanmu di sini..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn">Simpan Hasil Refleksi</button>
+        </form>
+
+        <div id="savedRefleksi" class="saved-reflection" style="display:none;">
+          <h3>Catatan Refleksi Tersimpan:</h3>
+          <p><strong>Pembelajaran:</strong> <span id="outRef1"></span></p>
+          <p><strong>Perbedaan Iklan, Slogan, Poster:</strong> <span id="outRef2"></span></p>
+          <small id="refDate" style="color:#64748b;"></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENGEMBANG -->
+    <section id="page-pengembang" class="page">
+      <div class="card">
+        <h2>Profil Pengembang</h2>
+        <div class="developer-card">
+          <div class="dev-avatar">HH</div>
+          <div>
+            <h3>Hilda Handayani dan Haromaini</h3>
+            <p><strong>Pengembang Media Pembelajaran Interaktif</strong></p>
+            <p>Aplikasi ini dikembangkan khusus sebagai media pembelajaran Bahasa Indonesia tingkat SMP, berfokus pada materi identifikasi informasi dalam Teks Iklan, Slogan, dan Poster secara intuitif dan interaktif.</p>
+            <p><strong>Kontak / Layanan:</strong> media.pembelajaran@smp.belajar.id</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Media Pembelajaran Bahasa Indonesia SMP - Hilda Handayani & Haromaini.</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast">Notifikasi</div>
+
+  <!-- JAVASCRIPT VANILLA -->
+  <script>
+    /* ==========================================
+       7. REFLEKSI & LOCALSTORAGE / GOOGLE SHEETS
+       ========================================== */
+    const reflectionForm = document.getElementById('reflectionForm');
+
+    // URL Web App Deployment Anda
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz7QXa1bEqFOVkPn051OIewgJz62zisj5RHOpgRaNlwu3j45sjzXCRXLzoXkOwB9no-/exec';
+
+    reflectionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      playSoundClick();
+      
+      const savedProfile = localStorage.getItem('studentProfile');
+      const profile = savedProfile ? JSON.parse(savedProfile) : { name: '-', class: '-', school: '-' };
+
+      const refData = {
+        name: profile.name,
+        class: profile.class,
+        school: profile.school,
+        score: 'Selesai Mengerjakan Latihan',
+        ref1: document.getElementById('ref1').value,
+        ref2: document.getElementById('ref2').value,
+        date: new Date().toLocaleString('id-ID')
+      };
+
+      // Simpan ke LocalStorage
+      localStorage.setItem('studentReflection', JSON.stringify(refData));
+      showToast('Refleksi berhasil disimpan secara lokal!');
+      loadSavedReflection();
+
+      // Kirim data ke Google Sheets
+      showToast('Mengirim data ke Google Sheets...');
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        // Dijalankan di dalam lingkungan Google Apps Script (doGet)
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.success) {
+              showToast('Data tersimpan di Google Sheets!');
+            } else {
+              showToast('Gagal kirim ke Sheet: ' + res.message);
+            }
+          })
+          .withFailureHandler((err) => {
+            showToast('Terjadi kesalahan pengiriman data.');
+          })
+          .simpanDataSiswa(refData);
+      } else if (GAS_WEB_APP_URL) {
+        // Dijalankan secara mandiri / standalone HTML via Fetch API
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(refData)
+        })
+        .then(() => {
+          showToast('Data berhasil terkirim ke Google Sheets!');
+        })
+        .catch((err) => {
+          showToast('Gagal terhubung ke Google Sheets.');
+        });
+      }
+    });
+
+    function loadSavedReflection() {
+      const saved = localStorage.getItem('studentReflection');
+      if (saved) {
+        const data = JSON.parse(saved);
+        document.getElementById('outRef1').innerText = data.ref1 || data.ans1;
+        document.getElementById('outRef2').innerText = data.ref2 || data.ans2;
+        document.getElementById('refDate').innerText = 'Tersimpan pada: ' + data.date;
+        document.getElementById('savedRefleksi').style.display = 'block';
+      }
+    }
+
+
+    /* ==========================================
+       8. UTILITY (TOAST)
+       ========================================== */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
